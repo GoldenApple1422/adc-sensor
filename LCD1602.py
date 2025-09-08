@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # Code Provided By: http://wiki.sunfounder.cc/index.php?title=I%C2%B2C_LCD1602
-# Modified and Provided Explanation By: Ellen Bodzay
-
+# You may modify this code if you wish, but do not need to!
 import time
 import smbus
 
@@ -12,8 +11,6 @@ class LCD1602():
         self.bus = smbus.SMBus(bus_number)
         self.BLEN = bg_light
         self.i2c_address = address
-
-
 
     def write_word(self, data):
         temp = data

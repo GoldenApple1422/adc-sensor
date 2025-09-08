@@ -2,7 +2,6 @@ import Thermometer as T
 import pytest
 from unittest.mock import Mock
 
-adc = Mock()
 
 def test_read_temp():
     '''

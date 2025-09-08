@@ -2,40 +2,38 @@ import smbus
 
 class ADS7830:
     
-    SINGLE_ENDED_INPUTS = 0x80
-    DIFFERENTIAL_INPUTS = 0x00
+    # Device Constants
+    # These are correct, you don't need to change these
+    BIT_DEPTH = 8
+    DIGITAL_MAX_VALUE = (2 << (BIT_DEPTH - 1)) - 1
 
-    CHANNEL_MASK = 0x70
-    CHANNEL_0 = 0x00
-    CHANNEL_2 = 0x10
-    CHANNEL_4 = 0x20
-    CHANNEL_6 = 0x30
-    CHANNEL_1 = 0x40
-    CHANNEL_3 = 0x50
-    CHANNEL_5 = 0x60
-    CHANNEL_7 = 0x70
-
-    AD_CONVERTER_ON = 0x04
-    AD_CONVERTER_OFF = 0x00
+    # Register Constants
+    # Fill in this section with constants taken from the docs to make your driver more readable
     
-    INTERNAL_REFERENCE_ON = 0x08
-    INTERNAL_REFERENCE_OFF = 0x00
-
     def __init__(self, address, bus=0, differential=False, internal_reference=False):
-        if differential:
-            self.sd = self.DIFFERENTIAL_INPUTS
-        else:
-            self.sd = self.SINGLE_ENDED_INPUTS
-
-        if internal_reference:
-            self.iref = self.INTERNAL_REFERENCE_ON
-        else:
-            self.iref = self.INTERNAL_REFERENCE_OFF
-        self.channel_map= {0: self.CHANNEL_0, 1: self.CHANNEL_1, 2: self.CHANNEL_2, 3: self.CHANNEL_3, 4: self.CHANNEL_4, 5: self.CHANNEL_5, 6: self.CHANNEL_6, 7: self.CHANNEL_7}
-        self.bus = smbus.SMBus(bus)
+        '''
+        params:
+            - address : i2c address of the device in the circuit
+            - bus : i2c bus used
+            - differential: whether the adc is set to read in differential or singled-ended mode:
+                + False : Single Ended
+                + True : Differential
+            - internal_reference: whether the adc is set to use an internal_reference:
+                + False: No Internal Reference
+                + True: Uses Internal Reference
+        '''
         self.address = address
-
+    
     def read_channel(self, channel):
-        command = self.sd | self.channel_map[channel] | self.iref | self.AD_CONVERTER_ON
+        '''
+        Reads digital value stored in the ADC using i2c
+        params:
+         - channel: desired analogue channel to read from
+        ret: digital value stored in that channel
+        '''
+        pass
 
-        return self.bus.read_byte_data(self.address, command)
+if __name__ =="__main__":
+    
+    a = ADS7830(0x00)
+    print("Address: %d, BitDepth: %d, Max Val: %d"  % (a.address, a.BIT_DEPTH, a.DIGITAL_MAX_VALUE))
