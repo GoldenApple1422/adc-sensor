@@ -9,9 +9,24 @@ Use this space to document any design decisions
 
 **Prep Question 1** Using the address byte description as a guide. How many ADS7830 devices could be connected to the same circuit?
 
+On the address byte, the first 5 are preset and the last one specifies if it is a read or write operation.
+Therefore only the bits at d1 and d0 can change. Since each can be 0 or 1, the byte combination for d1 and d0 are either for (d1, d0) (0,1) (1,0) (0,0) and (1,1)
+each different combination, there can be upto 4 unique addresses, hence upto 4 different devices can connect to the circuit 
+
 **Prep Question 2** Based on the documentation and the circuit diagram provided, what I2C address should you use to connect to the ADS7830 used in the circuit.
 
+Since both D1 and D0 are connected to the GND, both would be set to 0. Hence the address would be 1001000+R/W or 0x48
+
 **Prep Question 3** Based on the documentation and the circuit diagram provided, what command byte will you use to read the thermistor's value? what comand byte will you use to read the potentiometer's value? The device is operating in Single Ended Mode, with Internal Reference OFF and the Analogue Digital Converter ON.
+
+Command Byte
+MSB 6 5 4 3 2 1 LSB
+SD C2 C1 C0 PD1 PD0 X X
+Since we are on single ended mode with internal ref off and adc on, SD byte is 1 and pd1 pd0 are 0 1 respectively
+X X are basically just 0
+For A0, C2 C1 C0 are 0 0 0 respectively and for A1 it is 1 0 0
+Therefore, for the thermistor (on A0) the byte is 10000100
+For the potentiometer (A1) the byte 11000100 
 
 ### Thermistor Questions
 **Prep Question 4** Using the Circuit Diagram as a reference: Which of the values Vin, R1, R2 and Vout are constant in the resisistive divider? For the constants, what are their values. For those that aren't constant, which are measurable and which will you need to calculate?
