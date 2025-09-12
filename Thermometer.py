@@ -9,17 +9,18 @@ class Thermometer:
     #Add your own where useful.
     
     #ADC Constants
-    DC_I2C_ADDRESS=0x00
-    ADC_I2C_BUS=0
-
+    ADC_I2C_ADDRESS=0x48
+    ADC_I2C_BUS=1
+    
     
     #Thermistor Constants
     ZERO_C_IN_KELVIN = 273.15 # Don't change this :-)
-
+    VOLTS = 3.3
+    
 
     #Potentiometer Constants
-    MIN_TEMP=0
-    MAX_TEMP=0
+    MIN_TEMP=19
+    MAX_TEMP=27
 
     def __init__(self, adc = None):
         '''
