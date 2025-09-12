@@ -25,14 +25,25 @@ SD C2 C1 C0 PD1 PD0 X X
 Since we are on single ended mode with internal ref off and adc on, SD byte is 1 and pd1 pd0 are 0 1 respectively
 X X are basically just 0
 For A0, C2 C1 C0 are 0 0 0 respectively and for A1 it is 1 0 0
-Therefore, for the thermistor (on A0) the byte is 10000100
-For the potentiometer (A1) the byte 11000100 
+Therefore, for the thermistor (on A0) the byte is 1 000 01 00
+For the potentiometer (A1) the byte 1 100 01 00 
 
 ### Thermistor Questions
 **Prep Question 4** Using the Circuit Diagram as a reference: Which of the values Vin, R1, R2 and Vout are constant in the resisistive divider? For the constants, what are their values. For those that aren't constant, which are measurable and which will you need to calculate?
+Vin is constant (3.3 volts) and R1 is constant on the diagram (10 k ohm maximum)
+R2 is not constant and it is found with the formula R2 = R1 ∗ Vout/(Vin − Vout)
+Vout is also not constant and we measure it with the ADC
+
 
 **Prep Question 5** How can you use the formulas provided in the documentation to find the actual temperature? Provide a snippet to calculate the temperature of a single measurement step. In order to determine $ln(x)$ use `math.log(x)` (you will need to import the math library for this to work.)
-
+T =
+1/(1/T0 + ln(R/R0 )/B)
+In this formula the constants are:
+R 0 Resistance provided at T0 10 kΩ
+T 0 Reference Temperature in Kelvin(K) 298.15K
+B Thermal Index 3950
+T = 1/(1/298.15k + ln(R/10 kΩ )/3950)
+Now the only missing variable is R, which is R2 in the resistor diviser: R2 = R1 ∗ Vout/(Vin − Vout)
 ## Exploration Questions
 
 **Exploration Question 1** You are being asked to have the thermostat control fans to cool your house. The fans use direct drive motors to change their rotations per minute, which means higher voltage results in more rotations per minute. Describe how you could control the rotations per minute of the fans from the raspberry pi. You may provide code snippets to support your response.
