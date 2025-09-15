@@ -9,7 +9,7 @@ class Thermometer:
     #Add your own where useful.
     
     #ADC Constants
-    DC_I2C_ADDRESS=0x00
+    ADC_I2C_ADDRESS=0x00
     ADC_I2C_BUS=0
 
     
