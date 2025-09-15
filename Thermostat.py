@@ -39,7 +39,7 @@ class DawsThermoStat:
         '''
         # This is an example of setting up a thread to run the thread_thermometer loop
         thermometer_thread = Thread(target = self.read_thermometer_loop)
-        thermometer_thread.run()
+        thermometer_thread.start()
         #.join Waits for the thermometer thread to stop running
         thermometer_thread.join()
 
