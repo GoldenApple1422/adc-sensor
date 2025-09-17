@@ -10,14 +10,14 @@ class ADS7830:
     # Register Constants
     # Fill in this section with constants taken from the docs to make your driver more readable
     ADC_ON = True
-    A0 = "000"
-    A2 = "001"
-    A4 = "010"
-    A6 = "011"
-    A1 = "100"
-    A3 = "101"
-    A5 = "110"
-    A7 = "111"
+    A0 = 0b000
+    A2 = 0b001
+    A4 = 0b010
+    A6 = 0b011
+    A1 = 0b100
+    A3 = 0b101
+    A5 = 0b110
+    A7 = 0b111
     CHANNELS = {
         "0": A0,
         "2": A2,
@@ -29,10 +29,10 @@ class ADS7830:
         "7": A7,
     }
 
-    PW_DOWN = "00"
-    PW_IOFF_ADON = "01"
-    PW_ION_ADOFF = "10"
-    PW_ION_ADON = "11"
+    PW_DOWN = 0b00
+    PW_IOFF_ADON = 0b01
+    PW_ION_ADOFF = 0b10
+    PW_ION_ADON = 0b11
 
     
     def __init__(self, address = 0X00, bus=0, differential=False, internal_reference=False):
@@ -60,28 +60,31 @@ class ADS7830:
          - channel: desired analogue channel to read from
         ret: digital value stored in that channel
         '''
-        RW = "00"
-        SD = "1"
+        #SD C2 C1 C0 PD1 PD0 X X
+
+        SD = 0b1 << 7
         if (self.differential):
-            SD = "0"
+            SD = 0b0 << 7
 
         PW = self.PW_DOWN
 
         if(self.internal_reference and self.ADC_ON):
-            PW = self.PW_ION_ADON
+            PW = self.PW_ION_ADON << 2
         elif(not self.internal_reference and self.ADC_ON):
-            PW = self.PW_IOFF_ADON
+            PW = self.PW_IOFF_ADON << 2
         elif(self.internal_reference and not self.ADC_ON):
-            PW = self.PW_ION_ADOFF
+            PW = self.PW_ION_ADOFF << 2
 
-        channelBinary = self.CHANNELS[str(channel)]
-        commandByte = SD+channelBinary+PW+RW
-        hexCommandByte = hex(int(commandByte, 2))
-        print(f'Channel {channel}:  {commandByte} {hexCommandByte}')
-        value = self.bus.read_byte_data(self.address, hexCommandByte)
-        return value
+        channelBinary = self.CHANNELS[str(channel)] << 4
+        commandByte = SD | channelBinary | PW 
+        hexCommandByte = hex(commandByte)
+        print(f'Channel {channel}: {commandByte} {bin(commandByte)} {hexCommandByte}')
+        # value = self.bus.read_byte_data(self.address, hexCommandByte)
+        # return value
 
 if __name__ =="__main__":
-    
     a = ADS7830()
+    a.read_channel(0)
+    a.read_channel(1)
+    a.read_channel(2)
     print("Address: %d, BitDepth: %d, Max Val: %d"  % (a.address, a.BIT_DEPTH, a.DIGITAL_MAX_VALUE))
