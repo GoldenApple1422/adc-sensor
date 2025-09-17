@@ -64,7 +64,9 @@ class ADS7830:
         SD = "1"
         if (self.differential):
             SD = "0"
+
         PW = self.PW_DOWN
+
         if(self.internal_reference and self.ADC_ON):
             PW = self.PW_ION_ADON
         elif(not self.internal_reference and self.ADC_ON):
@@ -74,19 +76,12 @@ class ADS7830:
 
         channelBinary = self.CHANNELS[str(channel)]
         commandByte = SD+channelBinary+PW+RW
-        hexByte = hex(int(commandByte, 2))
-        print(f'Channel {channel}:  {commandByte} {hexByte}')
+        hexCommandByte = hex(int(commandByte, 2))
+        print(f'Channel {channel}:  {commandByte} {hexCommandByte}')
+        value = self.bus.read_byte_data(self.address, hexCommandByte)
+        return value
 
 if __name__ =="__main__":
     
     a = ADS7830()
-    a.read_channel(0)
-    a.read_channel(1)
-    a.read_channel(2)
-    a.read_channel(3)
-    a.read_channel(4)
-    a.read_channel(5)
-    a.read_channel(6)
-    a.read_channel(7)
-
     print("Address: %d, BitDepth: %d, Max Val: %d"  % (a.address, a.BIT_DEPTH, a.DIGITAL_MAX_VALUE))
