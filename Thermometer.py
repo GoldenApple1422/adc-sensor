@@ -1,4 +1,4 @@
-import smbus
+# import smbus
 import math
 from time import sleep
 from ADS7830 import ADS7830
@@ -11,12 +11,15 @@ class Thermometer:
     #ADC Constants
     ADC_I2C_ADDRESS=0x48
     ADC_I2C_BUS=1
-
+    THERMISTOR_CHN = 0
+    POTENTIOMETER_CHN = 1
     
     #Thermistor Constants
     ZERO_C_IN_KELVIN = 273.15 # Don't change this :-)
     VOLTS = 3.3
-    
+    R0 = 10000
+    THERMAL_INDEX = 3950
+    T0 = 298.15
 
     #Potentiometer Constants
     MIN_TEMP=19
@@ -36,11 +39,23 @@ class Thermometer:
         '''
         Reads a digital value from the thermistor channel of the adc and converts that digital value  into temperature in celsius
         '''
-        temp_C = 0
-        return temp_C
+        #R2 = R1 ∗ Vout/(Vin − Vout)
+        #T=1/(1/T0 + ln(R/R0 )/B)
+
+        digital_val = self.adc.read_channel(self.THERMISTOR_CHN)
+        digital_volts = digital_val/self.adc.DIGITAL_MAX_VALUE * self.VOLTS
+        
+        if(digital_volts <= 0 or digital_volts > self.VOLTS):
+            raise ValueError("Digital volts not in specified range")
+        else:
+            r2 = self.R0 * (digital_volts/(self.VOLTS - digital_volts))
+            temp_C = 1/((1/self.T0) + math.log(r2/self.R0)/self.THERMAL_INDEX)
+            return temp_C - self.ZERO_C_IN_KELVIN
     
     def get_desired_temp(self):
         '''Reads a digital value from the potentiometer channel of the adc and converts that digital value into a desired temperature in celsius'''
+        
+        digital_val = self.adc.read_channel(self.POTENTIOMETER_CHN)
         desired_temp = 0
         return desired_temp
 

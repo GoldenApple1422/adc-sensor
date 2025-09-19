@@ -13,7 +13,8 @@ def test_read_temp():
         > pytest ThermometerTest.py
     '''
     adc = Mock()
-    adc.read_channel.return_value = 128
+    adc.read_channel.return_value = 189
+    adc.DIGITAL_MAX_VALUE = (2 << (8 - 1)) - 1
     thermometer = T.Thermometer(adc)
     measured = thermometer.get_measured_temp()
-    assert measured > 0
+    assert measured < 0
