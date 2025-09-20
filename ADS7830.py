@@ -1,4 +1,7 @@
-# import smbus
+try:
+    import smbus
+except:
+    pass
 
 class ADS7830:
     
@@ -35,7 +38,7 @@ class ADS7830:
     PW_ION_ADON = 0b11
 
     
-    def __init__(self, address = 0X00, bus=0, differential=False, internal_reference=False):
+    def __init__(self, address = 0X48, bus=1, differential=False, internal_reference=False):
         '''
         params:
             - address : i2c address of the device in the circuit
@@ -49,7 +52,7 @@ class ADS7830:
         '''
         self.differential = differential
         self.internal_reference = internal_reference
-        # self.bus = smbus.SMBus(bus)
+        self.bus = smbus.SMBus(bus)
         self.address = address
 
     
@@ -79,8 +82,8 @@ class ADS7830:
         commandByte = SD | channelBinary | PW 
         hexCommandByte = hex(commandByte)
         print(f'Channel {channel}: {commandByte} {bin(commandByte)} {hexCommandByte}')
-        # value = self.bus.read_byte_data(self.address, hexCommandByte)
-        # return value
+        value = self.bus.read_byte_data(self.address, commandByte)
+        return value
 
 if __name__ =="__main__":
     a = ADS7830()

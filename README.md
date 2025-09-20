@@ -1,7 +1,7 @@
 # 420-540-DW1: DawsThermoStat
 
 ## Design Decisions
-Use this space to document any design decisions
+I used a dictionary for the channel values as it is easier to understand personnaly.
 
 ## Prep Questions
 
@@ -49,7 +49,15 @@ Now the only missing variable is R, which is R2 in the resistor diviser: R2 = R1
 
 **Exploration Question 1** You are being asked to have the thermostat control fans to cool your house. The fans use direct drive motors to change their rotations per minute, which means higher voltage results in more rotations per minute. Describe how you could control the rotations per minute of the fans from the raspberry pi. You may provide code snippets to support your response.
 
+The amount of rotation per minute is correspondant to the amount of voltage the motor takes in per minute.
+So to control the amount of rotation i would need to be able to control the voltage i send to the motor. I think we can simulate this using pulse width modulation.
+By controlling the duty cycle and repeately turning the signal on vs off in each cycle, it will also control the amount of voltage sent per minute
+
+
 **Exploration Question 2** You are being tasked to connect the device to the internet and allow users to set desired temperature from a remote device. Describe at a high level how you could add this functionality
+
+It would look something like: connecting the raspberry pi device to your wifi and having a website or app that communicates to the rpi device through internet (maybe using it's ip address)
+The website or app would be keeping track of the current temperature and also set a desired temperature, and it would send it to the rpi device through a protocol (maybe through https)
 
 
 ## Credits

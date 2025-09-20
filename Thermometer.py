@@ -1,4 +1,7 @@
-# import smbus
+try:
+    import smbus
+except:
+    pass
 import math
 from time import sleep
 from ADS7830 import ADS7830
@@ -56,9 +59,7 @@ class Thermometer:
         '''Reads a digital value from the potentiometer channel of the adc and converts that digital value into a desired temperature in celsius'''
         
         digital_val = self.adc.read_channel(self.POTENTIOMETER_CHN)
-
         desired_temp = digital_val/self.adc.DIGITAL_MAX_VALUE * (self.MAX_TEMP - self.MIN_TEMP) + self.MIN_TEMP
-        
         return desired_temp
 
 if __name__ == "__main__":

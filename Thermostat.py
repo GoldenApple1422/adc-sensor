@@ -3,7 +3,7 @@ from LCD1602 import LCD1602
 from gpiozero import Button, LED
 from threading import Thread, Event
 from time import sleep
-
+from datetime import datetime
 class DawsThermoStat:
     # Replace constants below with their actual value
     # Add more constants where required
@@ -26,33 +26,43 @@ class DawsThermoStat:
         self.desired_temp = 0
         self.thermometer = Thermometer()
         self.LCD = LCD1602() 
+        self.LCD.init_display()
         self.button = Button(self.BUTTON_GPIO)
         self.button_pressed = Event()
 
     def press_button(self):
-        if self.button.is_pressed:
-            if(self.button_pressed.is_set):
-                self.button_pressed.clear()
-                self.led_off.on()
-                self.led_on.off()
-                self.led_cool.off()
-            else:
-                self.button_pressed.set()
-                self.led_off.off()
-                self.led_on.on()
+        while True:
+            if self.button.is_pressed:
+                if self.button_pressed.is_set():
+
+                    self.button_pressed.clear()
+                    self.led_off.on()
+                    self.led_on.off()
+                    self.led_cool.off()
+                    self.LCD.clear()
+
+                else:
+
+                    self.button_pressed.set()
+                    self.led_off.off()
+                    self.led_on.on()
+
     def read_thermometer_loop(self):
         '''
         Reads from the thermometer
         '''
         while True:
             self.button_pressed.wait()
-            self.temp = self.thermometer.get_measured_temp
-            self.desired_temp = self.thermometer.get_desired_temp
-            if self.temp > self.desired_temp:
-                self.led_cool.on()
-            elif self.temp <= self.desired_temp:
-                self.led_cool.off() 
-            sleep(0.3)
+            if self.button_pressed.is_set():
+                self.temp = self.thermometer.get_measured_temp()
+                self.desired_temp = self.thermometer.get_desired_temp()
+
+                if self.temp > self.desired_temp:
+                    self.led_cool.on()
+                elif self.temp <= self.desired_temp:
+                    self.led_cool.off()
+
+                sleep(0.3)
             
     
     def write_lcd_loop(self):
@@ -61,7 +71,17 @@ class DawsThermoStat:
         '''
         while True:
             self.button_pressed.wait()
-            sleep(0.3)
+            if self.button_pressed.is_set():
+                self.LCD.clear()
+
+                temp_string = 'T:'+str(round(self.temp, 2))
+                desired_string = 'Desired:'+str(round(self.desired_temp, 2))
+                time = datetime.now().strftime('%H:%M')
+                self.LCD.write(0, 0, temp_string)
+                self.LCD.write(8, 0, time)
+                self.LCD.write(0, 1, desired_string)
+                sleep(0.3)
+
 
 
     def run(self):
