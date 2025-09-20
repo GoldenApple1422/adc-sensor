@@ -10,7 +10,8 @@ Use this space to document any design decisions
 **Prep Question 1** Using the address byte description as a guide. How many ADS7830 devices could be connected to the same circuit?
 
 On the address byte, the first 5 are preset and the last one specifies if it is a read or write operation.
-Therefore only the bits at d1 and d0 can change. Since each can be 0 or 1, the byte combination for d1 and d0 are either for (d1, d0) (0,1) (1,0) (0,0) and (1,1)
+Therefore only the bits at d1 and d0 can change.
+Since each can be 0 or 1, the byte combination for d1 and d0 are either for (d1, d0) (0,1) (1,0) (0,0) and (1,1)
 each different combination, there can be upto **4 unique addresses, hence upto 4 different devices** can connect to the circuit 
 
 **Prep Question 2** Based on the documentation and the circuit diagram provided, what I2C address should you use to connect to the ADS7830 used in the circuit.
