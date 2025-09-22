@@ -69,7 +69,7 @@ class ADS7830:
         if (self.differential):
             SD = 0b0 << 7
 
-        PW = self.PW_DOWN
+        PW = self.PW_DOWN << 2
 
         if(self.internal_reference and self.ADC_ON):
             PW = self.PW_ION_ADON << 2
