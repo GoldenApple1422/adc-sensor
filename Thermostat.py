@@ -31,6 +31,7 @@ class DawsThermoStat:
         self.button_on = Event()
 
     def set_led_off(self):
+        #Red on, green off, blue off, clears lcd screen and clears button
         self.led_off.on()
         self.led_on.off()
         self.led_cool.off()
@@ -38,6 +39,7 @@ class DawsThermoStat:
         self.LCD.clear()
             
     def set_led_on(self):
+        #Red off, green on, blue not affected, sets button
         self.led_off.off()
         self.led_on.on()
         self.button_on.set()
